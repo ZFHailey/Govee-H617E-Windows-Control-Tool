@@ -1,54 +1,34 @@
 import QtQuick
-import QtQuick.Controls
 
-Button {
+Rectangle {
     id: root
 
+    property alias text: label.text
     property color accent: "#A7D8FF"
+    signal clicked()
 
-    implicitWidth: 180
-    implicitHeight: 48
+    width: 135
+    height: 42
+    radius: 12
 
-    background: Rectangle {
+    color: hover.containsMouse ? Qt.rgba(accent.r, accent.g, accent.b, 0.10) : "transparent"
+    border.width: hover.containsMouse ? 1 : 0
+    border.color: accent
 
-        radius: 12
-
-        color: mouse.containsMouse
-               ? Qt.rgba(0.65,0.85,1,0.08)
-               : "transparent"
-
-        border.width: mouse.containsMouse ? 1 : 0
-
-        border.color: root.accent
-
-        Behavior on color {
-            ColorAnimation { duration: 150 }
-        }
-
-        Behavior on border.width {
-            NumberAnimation { duration: 150 }
-        }
-    }
-
-    contentItem: Text {
-
-        text: root.text
-
-        color: mouse.containsMouse
-               ? root.accent
-               : "#EAF3FF"
-
+    Text {
+        id: label
+        anchors.centerIn: parent
+        color: hover.containsMouse ? accent : "#EAF3FF"
         font.pixelSize: 16
-
-        horizontalAlignment: Text.AlignHCenter
-        verticalAlignment: Text.AlignVCenter
-
-        Behavior on color {
-            ColorAnimation { duration: 150 }
-        }
     }
 
     HoverHandler {
-        id: mouse
+        id: hover
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        cursorShape: Qt.PointingHandCursor
+        onClicked: root.clicked()
     }
 }
